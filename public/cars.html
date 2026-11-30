@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Taxi Fleet in Sirsa | Ertiga 7-Seater &amp; Tiago AC Cabs</title>
-  <meta name="description" content="View verified taxi fleet specifications of Bhatti Tour and Travel, Sirsa. 7-seater Maruti Suzuki Ertiga and Tata Tiago AC cabs. Transparent per-km rates &amp; instant booking.">
+  <title>Executive Fleet • Bhatti Tour and Travel Sirsa</title>
+  <meta name="description" content="View verified taxi fleet specifications of Bhatti Tour and Travel, Sirsa. 7-seater Maruti Suzuki Ertiga and Tata Tiago AC cabs. Transparent per-km rates & instant booking.">
   <meta name="keywords" content="taxi fleet Sirsa, Ertiga cab in Sirsa, 7 seater taxi Sirsa, Tata Tiago taxi Sirsa, outstation cab fleet Sirsa">
   <link rel="canonical" href="https://bhatti-tour-and-travel-56dz.vercel.app/cars">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -20,86 +20,140 @@
       --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     body {
-      background-color: #050508;
+      background-color: #000000;
       color: #f5f5f7;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.08) 0%, transparent 65%);
     }
 
-    .apple-glass {
-      background: rgba(18, 18, 24, 0.75);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Apple Frosted Glass Tokens */
+    .apple-glass-nav {
+      background: rgba(10, 10, 14, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .apple-glass-card {
-      background: rgba(20, 20, 28, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(18, 18, 24, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     }
 
+    /* Real 3D Spatial Stage */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .tilt-card-3d {
+      background: linear-gradient(145deg, rgba(26, 26, 32, 0.75) 0%, rgba(12, 12, 16, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .tilt-card-3d:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.95), 0 0 35px rgba(41, 151, 255, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* 3D Specular Sheen Reflection */
+    .tilt-card-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      pointer-events: none;
+      background: radial-gradient(circle 350px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.12), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .tilt-card-3d:hover::after {
+      opacity: 1;
+    }
+
+    /* 3D Floating Cutout Stage */
+    .stage-3d-photo {
+      transform: translateZ(30px);
+      transition: transform 0.25s ease;
+    }
+    .tilt-card-3d:hover .stage-3d-photo {
+      transform: translateZ(45px) scale(1.03);
+    }
+
+    /* 3D Lanyard/Chamfer Slot */
+    .id-slot-3d {
+      width: 50px;
+      height: 6px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.15);
+      border-radius: 999px;
+      margin: 14px auto 10px auto;
+    }
+
+    /* Apple Micro-press Physics */
     .apple-tap {
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, background-color 0.15s ease;
     }
     .apple-tap:active {
       transform: scale(0.96);
     }
 
-    /* ID Card Styling with Apple Glass */
-    .id-card {
-      background: rgba(20, 20, 28, 0.7);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
+    /* Apple Pro Buttons (High Contrast & Pure Titanium) */
+    .btn-apple-primary {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+    }
+    .btn-apple-primary:hover {
+      background: #e8e8ed;
+      box-shadow: 0 6px 25px rgba(255, 255, 255, 0.35);
     }
 
-    .id-card:hover {
-      border-color: rgba(245, 158, 11, 0.5);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 158, 11, 0.15);
+    .btn-apple-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
     }
-
-    /* ID Card Badge Lanyard slot simulation */
-    .id-slot {
-      width: 44px;
-      height: 6px;
+    .btn-apple-secondary:hover {
       background: rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
-      margin: 14px auto 10px auto;
+      border-color: rgba(255, 255, 255, 0.28);
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#050508] text-gray-100 flex flex-col justify-between">
+<body class="min-h-screen bg-[#000000] text-gray-100 flex flex-col justify-between">
 
-  <!-- ================= TOP NAVIGATION ================= -->
-  <header class="border-b border-white/10 bg-[#121217] sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-6 h-18 py-3.5 flex items-center justify-between">
+  <!-- ================= TOP NAVIGATION (APPLE FROSTED DOCK) ================= -->
+  <header class="apple-glass-nav sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
       
-      <a href="/" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+      <!-- Brand Logo -->
+      <a href="/" onclick="triggerHaptic('light')" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white shadow-inner group-hover:scale-105 transition-transform">
           <i data-lucide="car" class="w-5 h-5"></i>
         </div>
         <div>
-          <span class="text-base font-extrabold text-white tracking-wide block leading-none">BHATTI</span>
-          <span class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase">Tour &amp; Travel</span>
+          <span class="text-base sm:text-lg font-black text-white tracking-wider block leading-none">BHATTI</span>
+          <span class="text-[10px] text-gray-400 font-bold tracking-widest uppercase">Executive Fleet</span>
         </div>
       </a>
 
-      <nav class="flex items-center gap-6 text-sm font-semibold text-gray-400">
-        <a href="/" class="hover:text-white transition-colors">Home</a>
-        <a href="/cars" class="text-amber-400 font-bold">Our Cars</a>
-        <a href="/admin" class="hover:text-white transition-colors flex items-center gap-1.5 text-xs bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>Admin</span>
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-gray-300">
+        <a href="/" onclick="triggerHaptic('light')" class="hover:text-white px-3 py-1.5 rounded-full hover:bg-white/5 transition-all">Home</a>
+        <a href="/cars" onclick="triggerHaptic('light')" class="text-white font-bold px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 shadow-sm">Fleet</a>
+        <a href="tel:+918295863463" onclick="triggerHaptic('medium')" class="apple-tap hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black font-extrabold text-xs tracking-wide shadow-lg hover:bg-gray-200 transition-all">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          <span>24/7 Helpline</span>
         </a>
       </nav>
 
@@ -107,56 +161,62 @@
   </header>
 
   <!-- ================= MAIN CONTENT ================= -->
-  <main class="max-w-6xl w-full mx-auto px-6 py-12 flex-1">
+  <main class="max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16 flex-1">
     
-    <div class="text-center max-w-xl mx-auto mb-12">
-      <span class="text-xs uppercase font-extrabold text-amber-400 tracking-wider">Verified Travel Fleet</span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Available Taxis &amp; Rates</h1>
-      <p class="text-xs sm:text-sm text-gray-400 mt-2">
-        Choose your car below. Click <strong>"Book This Car"</strong> to enter your trip details and send directly to our WhatsApp with one tap!
+    <!-- Hero Header -->
+    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-gray-300 font-mono">
+        <span class="w-2 h-2 rounded-full bg-[#2997ff] animate-pulse"></span>
+        <span>EXECUTIVE FLEET SPECIFICATIONS</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+        Precision Engineered <br class="hidden sm:inline">for Highway Comfort.
+      </h1>
+      <p class="text-xs sm:text-sm text-gray-400 max-w-lg mx-auto leading-relaxed">
+        Transparent per-kilometer rates with zero hidden surge fees. Inspected daily and driven exclusively by senior commercial chauffeurs.
       </p>
     </div>
 
-    <!-- CARS CONTAINER (SCHOOL ID CARD FORMAT) -->
-    <div id="carsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Injected by JavaScript -->
+    <!-- CARS CONTAINER (REAL 3D PERSPECTIVE TILES) -->
+    <div id="carsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 perspective-stage max-w-5xl mx-auto">
+      <!-- Injected immediately by JavaScript -->
     </div>
 
   </main>
 
   <!-- ================= POP-UP MODAL: APPLE LUXURY BOOKING SHEET ================= -->
-  <div id="bookingModal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300">
-    <div class="apple-glass-card rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 shadow-2xl relative max-h-[90dvh] overflow-y-auto border-t sm:border border-white/15">
+  <div id="bookingModal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/85 backdrop-blur-xl z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-300">
+    <div class="apple-glass-card rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-[0_25px_60px_rgba(0,0,0,0.9)] relative max-h-[90dvh] overflow-y-auto border-t sm:border border-white/20">
       
       <!-- Pull Bar on mobile -->
-      <div class="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-4 sm:hidden"></div>
+      <div class="w-12 h-1.5 rounded-full bg-white/25 mx-auto mb-4 sm:hidden"></div>
 
-      <button onclick="closeBookingModal(); triggerHaptic('light');" aria-label="Close dialog" class="apple-tap absolute top-5 right-5 text-gray-400 hover:text-white p-1 rounded-full bg-white/5 hover:bg-white/10">
+      <button onclick="closeBookingModal(); triggerHaptic('light');" aria-label="Close dialog" class="apple-tap absolute top-5 right-5 text-gray-400 hover:text-white p-1.5 rounded-full bg-white/5 hover:bg-white/15 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
       <div class="text-center mb-6">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/30 mx-auto flex items-center justify-center mb-2.5">
+        <div class="w-12 h-12 rounded-2xl bg-white/10 text-white border border-white/20 mx-auto flex items-center justify-center mb-3 shadow-inner">
           <i data-lucide="sparkles" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-xl font-black text-white tracking-tight">Reserve Your Chauffeur</h3>
-        <p id="modalCarSubtitle" class="text-xs text-amber-400 font-bold mt-0.5">Maruti Suzuki Ertiga</p>
+        <h3 class="text-2xl font-black text-white tracking-tight">Reserve Your Chauffeur</h3>
+        <p id="modalCarSubtitle" class="text-xs text-gray-400 font-bold mt-1">Maruti Suzuki Ertiga • ₹14/km</p>
       </div>
 
       <form onsubmit="handleSendToWhatsApp(event)" class="space-y-4 text-left">
         <input type="hidden" id="selectedCarName">
         <input type="hidden" id="selectedCarRate">
 
-        <!-- Trip Type Segmented Chip -->
+        <!-- Journey Type Segmented Chips -->
         <div>
           <label class="block text-xs font-semibold text-gray-300 mb-1.5">Journey Type</label>
           <div class="grid grid-cols-2 gap-2">
-            <label onclick="triggerHaptic('light')" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-black/50 border border-white/10 cursor-pointer hover:border-amber-500/40 transition-all">
-              <input type="radio" name="modalTripType" value="One-Way Drop" checked class="accent-amber-500">
+            <label onclick="triggerHaptic('light')" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-black/60 border border-white/15 cursor-pointer hover:border-white/40 transition-all">
+              <input type="radio" name="modalTripType" value="One-Way Drop" checked class="accent-white">
               <span class="text-white text-xs font-bold">One-Way Drop</span>
             </label>
-            <label onclick="triggerHaptic('light')" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-black/50 border border-white/10 cursor-pointer hover:border-amber-500/40 transition-all">
-              <input type="radio" name="modalTripType" value="Round-Trip" class="accent-amber-500">
+            <label onclick="triggerHaptic('light')" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-black/60 border border-white/15 cursor-pointer hover:border-white/40 transition-all">
+              <input type="radio" name="modalTripType" value="Round-Trip" class="accent-white">
               <span class="text-white text-xs font-bold">Round-Trip</span>
             </label>
           </div>
@@ -164,31 +224,31 @@
 
         <div>
           <label for="clientName" class="block text-xs font-semibold text-gray-300 mb-1">Your Full Name</label>
-          <input required id="clientName" type="text" placeholder="e.g. Jasmeet Singh" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors">
+          <input required id="clientName" type="text" placeholder="e.g. Jasmeet Singh" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-white transition-colors">
         </div>
 
         <div>
           <label for="clientPickup" class="block text-xs font-semibold text-gray-300 mb-1">From (Pickup Location)</label>
-          <input required id="clientPickup" type="text" placeholder="e.g. Sirsa city or Moriwala" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors">
+          <input required id="clientPickup" type="text" placeholder="e.g. Sirsa city or Moriwala" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-white transition-colors">
         </div>
 
         <div>
           <label for="clientDropoff" class="block text-xs font-semibold text-gray-300 mb-1">To (Destination)</label>
-          <input required id="clientDropoff" type="text" placeholder="e.g. Delhi IGI Airport Terminal 3" class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors">
+          <input required id="clientDropoff" type="text" placeholder="e.g. Delhi IGI Airport Terminal 3" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-sm text-white focus:outline-none focus:border-white transition-colors">
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="clientDate" class="block text-xs font-semibold text-gray-300 mb-1">Journey Date</label>
-            <input required id="clientDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors">
+            <input required id="clientDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-white transition-colors">
           </div>
           <div>
             <label for="clientTime" class="block text-xs font-semibold text-gray-300 mb-1">Pickup Time</label>
-            <input required id="clientTime" type="time" value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs text-white focus:outline-none focus:border-amber-500 transition-colors">
+            <input required id="clientTime" type="time" value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white focus:outline-none focus:border-white transition-colors">
           </div>
         </div>
 
-        <button type="submit" onclick="triggerHaptic('heavy')" class="apple-tap tap-target w-full mt-2 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-black font-black text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-xl shadow-green-500/25">
+        <button type="submit" onclick="triggerHaptic('heavy')" class="btn-apple-primary apple-tap w-full mt-3 py-4 rounded-2xl text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2">
           <i data-lucide="send" class="w-4 h-4"></i>
           <span>Send Booking to WhatsApp</span>
         </button>
@@ -197,54 +257,49 @@
   </div>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="w-full border-t border-white/10 bg-[#0b0b0e] py-10 px-6">
+  <footer class="w-full border-t border-white/10 bg-[#000000] py-10 px-6">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
       
-      <div class="text-center md:text-left">
-        <span class="font-extrabold text-white text-base">Bhatti Tour and Travel</span>
-        <p class="text-xs text-gray-400 mt-1">Honest, reliable &amp; clean cab service.</p>
+      <div class="text-center md:text-left space-y-1">
+        <span class="font-black text-white text-base tracking-wide">Bhatti Tour and Travel</span>
+        <p class="text-xs text-gray-500">Moriwala, Sirsa, Haryana • 24/7 Helpline: +91 82958 63463</p>
       </div>
 
       <!-- Mandatory Creator Credit Badge & Instagram Link -->
-      <a href="https://instagram.com/navraj_sxndhu" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#121217] border border-white/10 hover:border-amber-500/50 hover:bg-[#181820] shadow-lg transition-all duration-300">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <p class="text-xs text-gray-400 group-hover:text-gray-200 transition-colors">
-          Created by <span class="font-bold text-white group-hover:text-amber-400 transition-colors">Navraj Sandhu</span>
+      <a href="https://instagram.com/navraj_sxndhu" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 hover:border-white/30 hover:bg-white/10 shadow-lg transition-all duration-300">
+        <span class="w-2 h-2 rounded-full bg-[#2997ff] animate-pulse"></span>
+        <p class="text-xs text-gray-400 group-hover:text-white transition-colors">
+          Designed by <span class="font-bold text-white transition-colors">Navraj Sandhu</span>
         </p>
-        <span class="text-xs text-amber-400/80 group-hover:text-amber-400 font-mono flex items-center gap-1 border-l border-white/10 pl-2.5">
+        <span class="text-xs text-gray-400 group-hover:text-white font-mono flex items-center gap-1 border-l border-white/10 pl-2.5">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           @navraj_sxndhu
         </span>
       </a>
-
-      <!-- Instagram Direct Icon Button -->
-      <div>
-        <a href="https://instagram.com/navraj_sxndhu" target="_blank" rel="noopener noreferrer" aria-label="Navraj Sandhu on Instagram" class="w-10 h-10 rounded-full bg-[#121217] border border-white/10 flex items-center justify-center text-gray-400 hover:text-amber-400 hover:border-amber-400/50 hover:scale-105 transition-all">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-      </div>
 
     </div>
   </footer>
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
-    lucide.createIcons();
+    // Safe icon initialization
+    function safeCreateIcons() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        try { lucide.createIcons(); } catch (e) {}
+      }
+    }
 
-    // High Reliability GitHub Gist Database Endpoint
-    const GIST_API_URL = 'https://api.github.com/gists/943a487b31f5624cb07455c496305dfc';
-
-    // Default Fallback Fleet (Guaranteed to show both Ertiga and Tata Tiago)
+    // Default Fallback Fleet (Guaranteed to show both Ertiga and Tata Tiago instantly)
     const DEFAULT_FLEET = [
       {
         id: 1,
         name: "Maruti Suzuki Ertiga",
         photo_url: "/ertiga.webp",
         seats: 7,
-        ac_type: "Dual AC (Front & Rear Chilled)",
+        ac_type: "Dual AC (Front & Rear Vents)",
         rate_per_km: 14.0,
-        luggage_capacity: "3 Big Suitcases + 2 Bags",
-        description: "Clean and comfortable 7-seater family MPV. Experienced driver, roof AC vents, and generous legroom."
+        luggage_capacity: "3 Large Flight Bags + 2 Duffels",
+        description: "Executive 7-seater family MPV. Quiet cabin, generous legroom across all 3 rows, and dedicated roof air conditioning."
       },
       {
         id: 2,
@@ -252,9 +307,9 @@
         photo_url: "/tiago.webp",
         seats: 5,
         rate_per_km: 12.0,
-        ac_type: "AC (Front)",
-        luggage_capacity: "1 Big Suitcase + 1 Bag",
-        description: "Compact and economical city & highway taxi."
+        ac_type: "Chilled Front Cabin AC",
+        luggage_capacity: "1 Large Bag + 2 Handbags",
+        description: "High-efficiency 5-seater taxi for city transfers and rapid highway journeys."
       }
     ];
 
@@ -277,52 +332,28 @@
       return String(num).replace(/\D/g, '');
     }
 
-    // Set today's date in modal and restrict past dates
-    const todayStr = new Date().toISOString().split('T')[0];
-    const clientDateInput = document.getElementById('clientDate');
-    if (clientDateInput) {
-      clientDateInput.min = todayStr;
-      clientDateInput.value = todayStr;
-    }
-
-    window.onload = async function() {
-      // 1. Initial cached render for 0ms delay
-      const cachedCars = localStorage.getItem('bhatti_fleet_cars');
-      if (cachedCars) {
-        try { 
-          const parsed = JSON.parse(cachedCars);
-          if (parsed && parsed.length > 0) availableCars = parsed;
-        } catch (e) {}
-      }
-      const cachedNum = localStorage.getItem('bhatti_whatsapp_number');
-      if (cachedNum) configuredWhatsApp = cachedNum;
-
-      renderCarsList();
-
-      // 2. Fetch live data from GitHub Gist Cloud DB
-      try {
-        const res = await fetch(GIST_API_URL, {
-          headers: { 'Accept': 'application/vnd.github+json' }
+    // Interactive 3D Card Tilt Engine (Pure O(1) GPU-accelerated)
+    function attach3DTilt() {
+      const cards = document.querySelectorAll('.tilt-card-3d');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -9; // 9deg max tilt
+          const rotateY = ((x - centerX) / centerX) * 9;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+          card.style.setProperty('--sheen-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--sheen-y', `${(y / rect.height) * 100}%`);
         });
-        if (res.ok) {
-          const gist = await res.json();
-          if (gist && gist.files && gist.files['fleet.json']) {
-            const data = JSON.parse(gist.files['fleet.json'].content);
-            if (data.cars && data.cars.length > 0) {
-              availableCars = data.cars;
-              localStorage.setItem('bhatti_fleet_cars', JSON.stringify(availableCars));
-            }
-            if (data.whatsapp_number) {
-              configuredWhatsApp = data.whatsapp_number;
-              localStorage.setItem('bhatti_whatsapp_number', configuredWhatsApp);
-            }
-            renderCarsList();
-          }
-        }
-      } catch (err) {
-        console.warn('Using local cached fleet:', err);
-      }
-    };
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
 
     function renderCarsList() {
       const container = document.getElementById('carsCardsContainer');
@@ -333,83 +364,87 @@
       }
 
       container.innerHTML = availableCars.map(car => `
-        <!-- SCHOOL ID CARD FORMAT (APPLE LUXURY UPGRADE) -->
-        <div class="id-card flex flex-col justify-between">
+        <!-- 3D EXECUTIVE TILE (APPLE CONTRAST) -->
+        <div class="tilt-card-3d flex flex-col justify-between">
           
           <div>
-            <!-- ID Card Top Slot & Header -->
-            <div class="id-slot"></div>
+            <!-- Chamfered 3D Notch Slot & Header -->
+            <div class="id-slot-3d"></div>
             
-            <div class="px-5 pt-1 pb-3 text-center border-b border-white/10">
-              <span class="text-[10px] uppercase font-extrabold tracking-widest text-amber-400 block font-mono">BHATTI TOUR &amp; TRAVEL</span>
-              <span class="text-[9px] text-gray-400 uppercase tracking-wider font-mono">OFFICIAL FLEET PERMIT ID #BTT-${100 + (car.id || 1)}</span>
+            <div class="px-6 pt-1 pb-3 text-center border-b border-white/10 flex items-center justify-between">
+              <span class="text-[10px] uppercase font-black tracking-widest text-white/90 font-mono">BHATTI EXECUTIVE</span>
+              <span class="text-[10px] text-gray-400 font-bold font-mono tracking-wider">PERMIT #BTT-${100 + (car.id || 1)}</span>
             </div>
 
-            <!-- Car Photo -->
-            <div class="p-4 pb-2">
-              <div class="h-48 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40 relative flex items-center justify-center">
-                <img src="${car.photo_url}" alt="${car.name} cab in Sirsa" onerror="this.onerror=null;this.src='/ertiga.webp';" class="w-full h-full object-cover">
-                <span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-black/85 backdrop-blur-md text-amber-400 font-black text-sm border border-amber-500/30 font-mono shadow-md">
-                  ₹${car.rate_per_km} / km
-                </span>
-                <span class="absolute top-2.5 left-2.5 bg-emerald-500/20 backdrop-blur-md text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 text-[10px] font-bold">
-                  Ready &bull; Verified
-                </span>
+            <!-- 3D Floating Vehicle Stage -->
+            <div class="p-5 pb-3">
+              <div class="h-52 w-full rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#161620] to-[#0a0a0f] relative flex items-center justify-center p-3 shadow-inner">
+                
+                <img src="${car.photo_url}" alt="${car.name} cab in Sirsa" onerror="this.onerror=null;this.src='/ertiga.webp';" class="stage-3d-photo w-full h-full object-contain filter drop-shadow-[0_18px_25px_rgba(0,0,0,0.95)]">
+                
+                <!-- 3D Price Badge (Titanium Glass) -->
+                <div class="layer-3d-badge absolute bottom-3 right-3 px-3.5 py-1.5 rounded-xl bg-black/80 backdrop-blur-md text-white font-black text-sm border border-white/20 font-mono shadow-xl">
+                  ₹${car.rate_per_km} <span class="text-[10px] text-gray-400 font-normal">/ km</span>
+                </div>
+
+                <!-- 3D Verified Badge (Apple Pro Blue) -->
+                <div class="layer-3d-badge absolute top-3 left-3 bg-[#0071e3]/20 backdrop-blur-md text-[#2997ff] border border-[#2997ff]/40 px-2.5 py-1 rounded-full text-[10px] font-extrabold flex items-center gap-1.5 shadow-lg">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#2997ff] animate-pulse"></span>
+                  <span>Verified Executive</span>
+                </div>
               </div>
             </div>
 
-            <!-- ID Card Details Table -->
-            <div class="px-5 py-3 space-y-2.5">
-              <div class="text-center pb-2 border-b border-white/5">
-                <h3 class="text-xl font-black text-white tracking-tight">${car.name}</h3>
-                <span class="text-xs text-emerald-400 font-semibold flex items-center justify-center gap-1.5 mt-0.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Sanitized &amp; Ready
-                </span>
+            <!-- Specs Table -->
+            <div class="px-6 py-4 space-y-3">
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-3">
+                <h3 class="text-2xl font-black text-white tracking-tight">${car.name}</h3>
+                <span class="text-xs text-gray-400 font-semibold font-mono">Sirsa Verified</span>
               </div>
 
               <!-- Structured Key-Value Fields -->
-              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
-                <div class="bg-black/40 p-2.5 rounded-xl border border-white/5">
-                  <span class="text-[10px] text-gray-400 uppercase block font-semibold">Capacity</span>
-                  <span class="text-white font-bold flex items-center gap-1.5 mt-0.5">
-                    <i data-lucide="users" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-                    <span>${car.seats} Seats</span>
+              <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                  <span class="text-[10px] text-gray-400 uppercase block font-bold font-mono">Seating Space</span>
+                  <span class="text-white font-extrabold flex items-center gap-1.5 mt-1">
+                    <i data-lucide="users" class="w-3.5 h-3.5 text-gray-300 shrink-0"></i>
+                    <span>${car.seats} Adult Seats</span>
                   </span>
                 </div>
 
-                <div class="bg-black/40 p-2.5 rounded-xl border border-white/5">
-                  <span class="text-[10px] text-gray-400 uppercase block font-semibold">Climate</span>
-                  <span class="text-white font-bold flex items-center gap-1.5 mt-0.5 truncate">
-                    <i data-lucide="snowflake" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                  <span class="text-[10px] text-gray-400 uppercase block font-bold font-mono">Air Delivery</span>
+                  <span class="text-white font-extrabold flex items-center gap-1.5 mt-1 truncate">
+                    <i data-lucide="wind" class="w-3.5 h-3.5 text-gray-300 shrink-0"></i>
                     <span class="truncate">${car.ac_type}</span>
                   </span>
                 </div>
 
-                <div class="bg-black/40 p-2.5 rounded-xl border border-white/5 col-span-2">
-                  <span class="text-[10px] text-gray-400 uppercase block font-semibold">Luggage Allowance</span>
-                  <span class="text-white font-medium flex items-center gap-1.5 mt-0.5 truncate">
-                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10 col-span-2">
+                  <span class="text-[10px] text-gray-400 uppercase block font-bold font-mono">Cargo Allowance</span>
+                  <span class="text-gray-200 font-semibold flex items-center gap-1.5 mt-1 truncate">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-gray-300 shrink-0"></i>
                     <span class="truncate">${car.luggage_capacity || 'Suitcases and hand bags'}</span>
                   </span>
                 </div>
               </div>
 
               <p class="text-xs text-gray-400 leading-relaxed pt-1">
-                ${car.description || 'Clean, sanitized taxi driven by professional commercial driver.'}
+                ${car.description || 'Clean, sanitized executive cab driven by verified commercial driver.'}
               </p>
             </div>
           </div>
 
-          <!-- ID Card Bottom Action Bar (Responsive Grid with zero overflow) -->
-          <div class="p-5 pt-3 border-t border-white/10 bg-black/50">
-            <div class="grid grid-cols-2 gap-2">
-              <a href="tel:+${normalizePhone(configuredWhatsApp)}" onclick="triggerHaptic('medium')" class="apple-tap py-2.5 px-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all border border-white/10">
-                <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <!-- 3D Bottom Actions (High Contrast Apple Buttons) -->
+          <div class="p-6 pt-4 border-t border-white/10 bg-black/40">
+            <div class="grid grid-cols-2 gap-3">
+              <a href="tel:+${normalizePhone(configuredWhatsApp)}" onclick="triggerHaptic('medium')" class="btn-apple-secondary apple-tap py-3 px-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-white shrink-0"></i>
                 <span class="truncate">Call Driver</span>
               </a>
-              <button onclick="openBookingModal('${car.name}', '${car.rate_per_km}'); triggerHaptic('light');" class="apple-tap py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
-                <span class="truncate">Book Cab</span>
+              <button onclick="openBookingModal('${car.name}', '${car.rate_per_km}'); triggerHaptic('light');" class="btn-apple-primary apple-tap py-3 px-3 rounded-xl text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-black shrink-0"></i>
+                <span class="truncate">Reserve Cab</span>
               </button>
             </div>
           </div>
@@ -417,14 +452,15 @@
         </div>
       `).join('');
 
-      lucide.createIcons();
+      safeCreateIcons();
+      attach3DTilt();
     }
 
     function openBookingModal(carName, ratePerKm) {
       triggerHaptic('light');
       document.getElementById('selectedCarName').value = carName;
       document.getElementById('selectedCarRate').value = ratePerKm;
-      document.getElementById('modalCarSubtitle').innerText = `${carName} (Rate: ₹${ratePerKm}/km)`;
+      document.getElementById('modalCarSubtitle').innerText = `${carName} • ₹${ratePerKm}/km`;
       document.getElementById('bookingModal').classList.remove('hidden');
     }
 
@@ -447,30 +483,82 @@
       const tripTypeElem = document.querySelector('input[name="modalTripType"]:checked');
       const tripType = tripTypeElem ? tripTypeElem.value : 'One-Way Drop';
 
-      // Automated pre-filled WhatsApp message
       const textMessage = 
-`*NEW TAXI BOOKING REQUEST (SIRSA)*
+`*NEW TAXI RESERVATION (SIRSA)*
 -----------------------------
 *Customer Name:* ${name}
-*Trip Type:* ${tripType}
-*Selected Car:* ${car} (₹${rate}/km)
+*Journey Type:* ${tripType}
+*Selected Vehicle:* ${car} (₹${rate}/km)
 *Pickup From:* ${pickup}
 *Destination To:* ${dropoff}
 *Date:* ${date}
 *Time:* ${time}
 -----------------------------
-Hello Bhatti Tour and Travel, please confirm my booking for the above ride.`;
+Hello Bhatti Tour and Travel, please confirm availability and dispatch details for this ride.`;
 
       const encodedText = encodeURIComponent(textMessage);
       const activeNum = configuredWhatsApp || localStorage.getItem('bhatti_whatsapp_number') || '918295863463';
       const cleanPhone = normalizePhone(activeNum);
-
-      // Open WhatsApp web or app
       const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedText}`;
       
       closeBookingModal();
       window.open(whatsappUrl, '_blank');
     }
+
+    // Initialize immediately without waiting for slow assets
+    document.addEventListener('DOMContentLoaded', function() {
+      const todayStr = new Date().toISOString().split('T')[0];
+      const clientDateInput = document.getElementById('clientDate');
+      if (clientDateInput) {
+        clientDateInput.min = todayStr;
+        clientDateInput.value = todayStr;
+      }
+
+      // Check cache first for 0ms render
+      const cachedCars = localStorage.getItem('bhatti_fleet_cars');
+      if (cachedCars) {
+        try { 
+          const parsed = JSON.parse(cachedCars);
+          if (parsed && parsed.length > 0) availableCars = parsed;
+        } catch (e) {}
+      }
+      const cachedNum = localStorage.getItem('bhatti_whatsapp_number');
+      if (cachedNum) configuredWhatsApp = cachedNum;
+
+      renderCarsList();
+    });
+
+    // Also run immediate render if already loaded
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      renderCarsList();
+    }
+
+    // Fetch live data from GitHub Gist Cloud DB asynchronously
+    window.onload = async function() {
+      safeCreateIcons();
+      try {
+        const res = await fetch('https://api.github.com/gists/943a487b31f5624cb07455c496305dfc', {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (res.ok) {
+          const gist = await res.json();
+          if (gist && gist.files && gist.files['fleet.json']) {
+            const data = JSON.parse(gist.files['fleet.json'].content);
+            if (data.cars && data.cars.length > 0) {
+              availableCars = data.cars;
+              localStorage.setItem('bhatti_fleet_cars', JSON.stringify(availableCars));
+            }
+            if (data.whatsapp_number) {
+              configuredWhatsApp = data.whatsapp_number;
+              localStorage.setItem('bhatti_whatsapp_number', configuredWhatsApp);
+            }
+            renderCarsList();
+          }
+        }
+      } catch (err) {
+        console.warn('Using local cached fleet:', err);
+      }
+    };
   </script>
 </body>
 </html>

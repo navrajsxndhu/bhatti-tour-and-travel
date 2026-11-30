@@ -157,10 +157,19 @@
   }
   </script>
 
-  <!-- Apple-grade SF Pro & Plus Jakarta Sans typography -->
+  <!-- Favicon & Apple Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- High-priority Preload for LCP (Largest Contentful Paint) Image -->
+  <link rel="preload" href="/ertiga.webp" as="image" type="image/webp" fetchpriority="high">
+
+  <!-- Non-blocking Asynchronous Google Fonts typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -260,13 +269,15 @@
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
           <span class="hidden xs:inline">Fleet</span>
         </a>
-        <a id="navCallBtn" href="tel:+918295863463" onclick="triggerHaptic('medium')" aria-label="Call Cab Driver Now" class="apple-tap tap-target h-10 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:brightness-110 text-black font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20">
+        <a id="navCallBtn" href="tel:+918295863463" onclick="triggerHaptic('medium')" class="apple-tap tap-target h-10 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:brightness-110 text-black font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20">
           <i data-lucide="phone-call" class="w-4 h-4"></i>
           <span>Call Now</span>
         </a>
       </div>
     </div>
   </header>
+
+  <main id="main-content">
 
   <!-- ================= HERO SECTION (APPLE CINEMATIC ATMOSPHERE) ================= -->
   <section class="relative pt-8 pb-10 px-4 overflow-hidden">
@@ -304,7 +315,7 @@
         <!-- WhatsApp Button -->
         <a id="heroWhatsAppBtn" href="https://wa.me/918295863463?text=Hi,%20I%20need%20a%20cab%20in%20Sirsa" onclick="triggerHaptic('medium')" target="_blank" rel="noopener noreferrer" class="apple-tap tap-target py-3.5 px-4 sm:px-6 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-black font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2.5 shadow-xl shadow-green-500/20">
           <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.002-.468-1.554-.645-2.541-2.225-2.618-2.328-.077-.102-.629-.836-.629-1.594 0-.759.397-1.132.538-1.285.141-.153.308-.192.411-.192.103 0 .205.002.296.006.096.005.226-.037.353.27.132.319.45.1.096.488 1.19.038.093.064.202.002.327-.063.125-.094.202-.187.311-.093.109-.196.244-.28.328-.093.093-.19.194-.082.38.109.186.482.796 1.033 1.288.71.634 1.309.83 1.495.923.186.093.295.08.404-.047.109-.125.467-.544.592-.731.125-.187.25-.156.42-.093.17.062 1.077.508 1.262.6.186.094.309.14.354.219.046.078.046.452-.098.857zM12 2a10 10 0 0 0-8.66 15L2 22l5.13-1.34A10 10 0 1 0 12 2z"/>
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.03C9.35 7.03 9.06 7.1 8.81 7.37C8.56 7.64 7.86 8.3 7.86 9.64C7.86 10.98 8.84 12.27 8.97 12.45C9.11 12.63 10.9 15.38 13.63 16.55C14.28 16.83 14.79 17 15.18 17.12C15.83 17.33 16.43 17.3 16.9 17.23C17.42 17.15 18.5 16.58 18.73 15.93C18.96 15.28 18.96 14.73 18.89 14.61C18.82 14.49 18.64 14.42 18.36 14.28C18.09 14.14 16.74 13.48 16.49 13.39C16.24 13.3 16.05 13.25 15.87 13.52C15.68 13.8 15.16 14.42 15 14.61C14.84 14.79 14.68 14.82 14.41 14.68C14.13 14.54 13.25 14.25 12.2 13.32C11.39 12.59 10.84 11.69 10.68 11.42C10.52 11.14 10.66 11 10.8 10.86C10.93 10.73 11.08 10.53 11.22 10.37C11.36 10.21 11.41 10.1 11.5 9.91C11.59 9.73 11.55 9.57 11.48 9.43C11.41 9.29 10.86 7.95 10.63 7.4C10.41 6.87 10.18 6.94 10.01 6.93C9.85 6.92 9.67 6.92 9.53 6.92"/>
           </svg>
           <span class="truncate">Chat on WhatsApp</span>
         </a>
@@ -343,7 +354,78 @@
         </div>
 
         <div id="homepageFleetGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Dynamically populated from Cloud Gist DB -->
+          <!-- Pre-rendered for instant LCP and 0.000 CLS -->
+          <div class="apple-glass-card apple-card-hover rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 flex flex-col justify-between border border-white/10 transition-all duration-300">
+            <div class="space-y-3">
+              <div class="h-44 sm:h-52 rounded-2xl overflow-hidden bg-gradient-to-b from-[#181822] to-[#0a0a0f] relative flex items-center justify-center border border-white/10 p-2">
+                <img src="/ertiga.webp" alt="Maruti Suzuki Ertiga cab service in Sirsa" width="900" height="585" fetchpriority="high" loading="eager" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.9)]">
+                <div class="absolute bottom-2.5 left-2.5 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/20 text-xs font-black text-white font-mono shadow-md">
+                  ₹14 <span class="text-[10px] text-gray-400 font-normal">/ km</span>
+                </div>
+                <div class="absolute top-2.5 right-2.5 bg-[#0071e3]/20 backdrop-blur-md text-[#2997ff] px-2.5 py-0.5 rounded-full border border-[#2997ff]/40 text-[10px] font-extrabold">
+                  Verified Executive
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white tracking-tight">Maruti Suzuki Ertiga</h3>
+                <p class="text-xs text-gray-400 mt-1 flex items-center gap-1.5">
+                  <span class="text-white font-bold">6+1 Passenger Seats</span>
+                  <span>&bull;</span>
+                  <span class="truncate text-gray-300">Dual Chilled AC</span>
+                </p>
+                <p class="text-[11px] text-gray-400 mt-1.5 flex items-center gap-1.5">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+                  <span class="truncate">3 Large Suitcases + 2 Bags</span>
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <a href="tel:+918295863463" onclick="triggerHaptic('medium')" class="apple-tap tap-target py-3 px-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-white/15">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-white shrink-0"></i>
+                <span class="truncate">Call Driver</span>
+              </a>
+              <button onclick="openBookingModal('Maruti Suzuki Ertiga', '14'); triggerHaptic('light');" class="apple-tap tap-target py-3 px-2 rounded-xl bg-white hover:bg-zinc-200 active:scale-95 text-black text-xs font-black uppercase tracking-wider shadow-lg shadow-white/20 transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-black shrink-0"></i>
+                <span class="truncate">Reserve Cab</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="apple-glass-card apple-card-hover rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 flex flex-col justify-between border border-white/10 transition-all duration-300">
+            <div class="space-y-3">
+              <div class="h-44 sm:h-52 rounded-2xl overflow-hidden bg-gradient-to-b from-[#181822] to-[#0a0a0f] relative flex items-center justify-center border border-white/10 p-2">
+                <img src="/tiago.webp" alt="Tata Tiago cab service in Sirsa" width="900" height="585" loading="lazy" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.9)]">
+                <div class="absolute bottom-2.5 left-2.5 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/20 text-xs font-black text-white font-mono shadow-md">
+                  ₹12 <span class="text-[10px] text-gray-400 font-normal">/ km</span>
+                </div>
+                <div class="absolute top-2.5 right-2.5 bg-[#0071e3]/20 backdrop-blur-md text-[#2997ff] px-2.5 py-0.5 rounded-full border border-[#2997ff]/40 text-[10px] font-extrabold">
+                  Verified Executive
+                </div>
+              </div>
+              <div>
+                <h3 class="text-xl font-black text-white tracking-tight">Tata Tiago</h3>
+                <p class="text-xs text-gray-400 mt-1 flex items-center gap-1.5">
+                  <span class="text-white font-bold">4+1 Passenger Seats</span>
+                  <span>&bull;</span>
+                  <span class="truncate text-gray-300">AC (Front)</span>
+                </p>
+                <p class="text-[11px] text-gray-400 mt-1.5 flex items-center gap-1.5">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5 text-gray-400 shrink-0"></i>
+                  <span class="truncate">1 Big Suitcase + 1 Bag</span>
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2">
+              <a href="tel:+918295863463" onclick="triggerHaptic('medium')" class="apple-tap tap-target py-3 px-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-white/15">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-white shrink-0"></i>
+                <span class="truncate">Call Driver</span>
+              </a>
+              <button onclick="openBookingModal('Tata Tiago', '12'); triggerHaptic('light');" class="apple-tap tap-target py-3 px-2 rounded-xl bg-white hover:bg-zinc-200 active:scale-95 text-black text-xs font-black uppercase tracking-wider shadow-lg shadow-white/20 transition-all flex items-center justify-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-black shrink-0"></i>
+                <span class="truncate">Reserve Cab</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -644,23 +726,23 @@
         <!-- Col 2: High-Ranking Outstation Routes -->
         <div class="space-y-2">
           <span class="font-bold text-white text-sm block">Popular Outstation Cabs</span>
-          <ul class="space-y-1.5">
-            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Delhi Airport Cab'); return false;" class="hover:text-amber-400 transition-colors">&bull; Sirsa to Delhi Airport Cab</a></li>
-            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Chandigarh Taxi'); return false;" class="hover:text-amber-400 transition-colors">&bull; Sirsa to Chandigarh Taxi</a></li>
-            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Ludhiana Cab'); return false;" class="hover:text-amber-400 transition-colors">&bull; Sirsa to Ludhiana Cab</a></li>
-            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Salasar Balaji Taxi'); return false;" class="hover:text-amber-400 transition-colors">&bull; Sirsa to Salasar Balaji Taxi</a></li>
-            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Khatu Shyam Taxi'); return false;" class="hover:text-amber-400 transition-colors">&bull; Sirsa to Khatu Shyam Taxi</a></li>
+          <ul class="space-y-1">
+            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Delhi Airport Cab'); return false;" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Sirsa to Delhi Airport Cab</a></li>
+            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Chandigarh Taxi'); return false;" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Sirsa to Chandigarh Taxi</a></li>
+            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Ludhiana Cab'); return false;" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Sirsa to Ludhiana Cab</a></li>
+            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Salasar Balaji Taxi'); return false;" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Sirsa to Salasar Balaji Taxi</a></li>
+            <li><a href="#" onclick="askRouteWhatsApp('Sirsa to Khatu Shyam Taxi'); return false;" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Sirsa to Khatu Shyam Taxi</a></li>
           </ul>
         </div>
 
         <!-- Col 3: Quick Navigation & Creator -->
         <div class="space-y-2">
           <span class="font-bold text-white text-sm block">Quick Links &bull; Fleets</span>
-          <ul class="space-y-1.5">
-            <li><a href="/cars" class="hover:text-amber-400 transition-colors">&bull; Maruti Suzuki Ertiga 7-Seater (₹14/km)</a></li>
-            <li><a href="/cars" class="hover:text-amber-400 transition-colors">&bull; Tata Tiago AC Cab (₹12/km)</a></li>
-            <li><a href="/cars" class="hover:text-amber-400 transition-colors">&bull; View All Fleet Specifications</a></li>
-            <li><a href="/admin" class="hover:text-amber-400 transition-colors">&bull; Admin Console</a></li>
+          <ul class="space-y-1">
+            <li><a href="/cars" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Maruti Suzuki Ertiga 7-Seater (₹14/km)</a></li>
+            <li><a href="/cars" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Tata Tiago AC Cab (₹12/km)</a></li>
+            <li><a href="/cars" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; View All Fleet Specifications</a></li>
+            <li><a href="/admin" class="py-1.5 inline-block hover:text-amber-400 transition-colors">&bull; Admin Console</a></li>
           </ul>
           <div class="pt-2">
             <a href="https://instagram.com/navraj_sxndhu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#121217] border border-white/10 hover:border-amber-500/40 text-[11px] text-gray-400 hover:text-white transition-all">
@@ -671,7 +753,7 @@
         </div>
       </div>
 
-      <div class="border-t border-white/5 pt-4 text-center text-xs text-gray-500">
+      <div class="border-t border-white/5 pt-4 text-center text-xs text-gray-400">
         &copy; 2026 Bhatti Tour and Travel. All Rights Reserved. Clean, verified &amp; safe taxi service in Sirsa, Haryana.
       </div>
 
@@ -682,7 +764,7 @@
   <aside aria-label="Quick Mobile Actions" class="fixed bottom-0 left-0 right-0 z-50 md:hidden apple-glass p-3 shadow-[0_-12px_40px_rgba(0,0,0,0.85)]">
     <div class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
       <!-- Call Button -->
-      <a id="stickyCallBtn" href="tel:+918295863463" onclick="triggerHaptic('medium')" aria-label="Call Driver Now" class="apple-tap tap-target py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-black font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25">
+      <a id="stickyCallBtn" href="tel:+918295863463" onclick="triggerHaptic('medium')" class="apple-tap tap-target py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-400 text-black font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25">
         <i data-lucide="phone-call" class="w-4 h-4"></i>
         <span>Call Now</span>
       </a>
@@ -690,7 +772,7 @@
       <!-- WhatsApp Button -->
       <a id="stickyWhatsAppBtn" href="https://wa.me/918295863463?text=Hi,%20I%20need%20a%20cab%20in%20Sirsa" onclick="triggerHaptic('medium')" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="apple-tap tap-target py-3 rounded-2xl bg-[#25D366] text-black font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-green-500/25">
         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.075-2.002-.468-1.554-.645-2.541-2.225-2.618-2.328-.077-.102-.629-.836-.629-1.594 0-.759.397-1.132.538-1.285.141-.153.308-.192.411-.192.103 0 .205.002.296.006.096.005.226-.037.353.27.132.319.45.1.096.488 1.19.038.093.064.202.002.327-.063.125-.094.202-.187.311-.093.109-.196.244-.28.328-.093.093-.19.194-.082.38.109.186.482.796 1.033 1.288.71.634 1.309.83 1.495.923.186.093.295.08.404-.047.109-.125.467-.544.592-.731.125-.187.25-.156.42-.093.17.062 1.077.508 1.262.6.186.094.309.14.354.219.046.078.046.452-.098.857zM12 2a10 10 0 0 0-8.66 15L2 22l5.13-1.34A10 10 0 1 0 12 2z"/>
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.03C9.35 7.03 9.06 7.1 8.81 7.37C8.56 7.64 7.86 8.3 7.86 9.64C7.86 10.98 8.84 12.27 8.97 12.45C9.11 12.63 10.9 15.38 13.63 16.55C14.28 16.83 14.79 17 15.18 17.12C15.83 17.33 16.43 17.3 16.9 17.23C17.42 17.15 18.5 16.58 18.73 15.93C18.96 15.28 18.96 14.73 18.89 14.61C18.82 14.49 18.64 14.42 18.36 14.28C18.09 14.14 16.74 13.48 16.49 13.39C16.24 13.3 16.05 13.25 15.87 13.52C15.68 13.8 15.16 14.42 15 14.61C14.84 14.79 14.68 14.82 14.41 14.68C14.13 14.54 13.25 14.25 12.2 13.32C11.39 12.59 10.84 11.69 10.68 11.42C10.52 11.14 10.66 11 10.8 10.86C10.93 10.73 11.08 10.53 11.22 10.37C11.36 10.21 11.41 10.1 11.5 9.91C11.59 9.73 11.55 9.57 11.48 9.43C11.41 9.29 10.86 7.95 10.63 7.4C10.41 6.87 10.18 6.94 10.01 6.93C9.85 6.92 9.67 6.92 9.53 6.92"/>
         </svg>
         <span>WhatsApp</span>
       </a>
@@ -932,11 +1014,11 @@
         countBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#2997ff] animate-pulse"></span>${cars.length} Available`;
       }
 
-      grid.innerHTML = cars.map(car => `
+      grid.innerHTML = cars.map((car, idx) => `
         <div class="apple-glass-card apple-card-hover rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 flex flex-col justify-between border border-white/10 transition-all duration-300">
           <div class="space-y-3">
             <div class="h-44 sm:h-52 rounded-2xl overflow-hidden bg-gradient-to-b from-[#181822] to-[#0a0a0f] relative flex items-center justify-center border border-white/10 p-2">
-              <img src="${car.photo_url}" alt="${car.name} cab service in Sirsa" width="900" height="585" loading="lazy" onerror="this.onerror=null;this.src='/ertiga.webp';" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.9)]">
+              <img src="${car.photo_url}" alt="${car.name} cab service in Sirsa" width="900" height="585" ${idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} onerror="this.onerror=null;this.src='/ertiga.webp';" class="w-full h-full object-contain filter drop-shadow-[0_15px_20px_rgba(0,0,0,0.9)]">
               <div class="absolute bottom-2.5 left-2.5 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/20 text-xs font-black text-white font-mono shadow-md">
                 ₹${car.rate_per_km} <span class="text-[10px] text-gray-400 font-normal">/ km</span>
               </div>

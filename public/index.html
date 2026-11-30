@@ -655,7 +655,7 @@
       <div class="rounded-2xl overflow-hidden border border-white/10 shadow-xl bg-[#14141a]">
         <div class="grid grid-cols-1 md:grid-cols-2">
           <div class="relative h-64 md:h-auto min-h-[220px] bg-black">
-            <img src="/office.webp" alt="Bhatti Tour and Travels Office Moriwala Sirsa" class="w-full h-full object-cover object-top" loading="lazy">
+            <img src="/office.webp" alt="Bhatti Tour and Travels Office Moriwala Sirsa" width="400" height="868" class="w-full h-full object-cover object-top" loading="lazy">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-500/90 text-black font-extrabold text-[11px] uppercase tracking-wider shadow">Verified Office</span>
           </div>
           <div class="p-5 flex flex-col justify-between space-y-4">
@@ -897,54 +897,60 @@
       clientDateInput.value = todayStr;
     }
 
-    window.onload = async function() {
-      // 1. Initial cached render
+    window.onload = function() {
+      // 1. Initial cached render - only update if different from static HTML
       const cachedNum = localStorage.getItem('bhatti_whatsapp_number');
-      if (cachedNum) {
+      if (cachedNum && cachedNum !== currentWhatsApp) {
         currentWhatsApp = cachedNum;
+        updateContactButtons(currentWhatsApp);
       }
-      updateContactButtons(currentWhatsApp);
 
       const cachedCars = localStorage.getItem('bhatti_fleet_cars');
       if (cachedCars) {
         try {
           const parsed = JSON.parse(cachedCars);
-          if (parsed && parsed.length > 0) loadedCars = parsed;
+          if (parsed && parsed.length > 0 && JSON.stringify(parsed) !== JSON.stringify(DEFAULT_FLEET)) {
+            loadedCars = parsed;
+            renderHomepageFleet(loadedCars);
+          }
         } catch (e) {}
       }
-      renderHomepageFleet(loadedCars);
 
-      // 2. Fetch live data from GitHub Gist Cloud DB
-      try {
-        const res = await fetch(GIST_API_URL, {
-          headers: { 'Accept': 'application/vnd.github+json' }
-        });
-        if (res.ok) {
-          const gist = await res.json();
-          if (gist && gist.files && gist.files['fleet.json']) {
-            const data = JSON.parse(gist.files['fleet.json'].content);
-            if (data.whatsapp_number) {
-              currentWhatsApp = data.whatsapp_number;
-              localStorage.setItem('bhatti_whatsapp_number', currentWhatsApp);
-              updateContactButtons(currentWhatsApp);
-            }
+      // 2. Fetch live data from GitHub Gist Cloud DB in background without blocking main thread
+      setTimeout(async function() {
+        try {
+          const res = await fetch(GIST_API_URL, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (res.ok) {
+            const gist = await res.json();
+            if (gist && gist.files && gist.files['fleet.json']) {
+              const data = JSON.parse(gist.files['fleet.json'].content);
+              if (data.whatsapp_number && data.whatsapp_number !== currentWhatsApp) {
+                currentWhatsApp = data.whatsapp_number;
+                localStorage.setItem('bhatti_whatsapp_number', currentWhatsApp);
+                updateContactButtons(currentWhatsApp);
+              }
 
-            if (data.notice_enabled && data.notice_text) {
-              const banner = document.getElementById('topNoticeBanner');
-              document.getElementById('topNoticeText').innerText = data.notice_text;
-              banner.classList.remove('hidden');
-            }
+              if (data.notice_enabled && data.notice_text) {
+                const banner = document.getElementById('topNoticeBanner');
+                if (banner) {
+                  document.getElementById('topNoticeText').innerText = data.notice_text;
+                  banner.classList.remove('hidden');
+                }
+              }
 
-            if (data.cars && data.cars.length > 0) {
-              loadedCars = data.cars;
-              localStorage.setItem('bhatti_fleet_cars', JSON.stringify(loadedCars));
-              renderHomepageFleet(loadedCars);
+              if (data.cars && data.cars.length > 0 && JSON.stringify(data.cars) !== JSON.stringify(loadedCars)) {
+                loadedCars = data.cars;
+                localStorage.setItem('bhatti_fleet_cars', JSON.stringify(loadedCars));
+                renderHomepageFleet(loadedCars);
+              }
             }
           }
+        } catch (e) {
+          console.warn('Gist fetch fallback:', e);
         }
-      } catch (e) {
-        console.warn('Gist fetch fallback:', e);
-      }
+      }, 150);
     };
 
     // Cross-tab synchronization

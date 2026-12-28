@@ -1,0 +1,21 @@
+{
+  "name": "Bhatti Tour and Travel - 24/7 Cab Service in Sirsa",
+  "short_name": "Bhatti Cabs",
+  "description": "24/7 reliable local & outstation cab service from Moriwala, Sirsa. Clean AC Ertiga & Tiago cabs at ₹12-₹14/km.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
